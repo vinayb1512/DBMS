@@ -14,25 +14,6 @@ CREATE TABLE PRODUCT (
     FOREIGN KEY (Supplier_ID) REFERENCES SUPPLIER (Supplier_ID) ON DELETE CASCADE
 );
 
--- ---------- INSERT VALUES ----------
-
-INSERT INTO SUPPLIER VALUES
-    (101, 'ABC Suppliers', 'Bengaluru'),
-    (102, 'XYZ Traders', 'Mysuru'),
-    (103, 'PQR Enterprises', 'Mangaluru'),
-    (104, 'LMN Suppliers', 'Hubbali'),
-    (105, 'Global Traders', 'Chennai');
-
-INSERT INTO PRODUCT VALUES
-    (1, 'Laptop', 50000, 10, 101),
-    (2, 'Printer', 15000, 5, 102),
-    (3, 'Keyboard', 2000, 8, 101),
-    (4, 'Monitor', 12000, 12, 103),
-    (5, 'Webcam', 3000, 15, 102);
-
-SELECT * FROM SUPPLIER;
-SELECT * FROM PRODUCT;
-
 -- ---------- QUERIES ----------
 ----(1)Ensure that the unit price of a product is never less than 100.
 
