@@ -1,0 +1,102 @@
+CREATE TABLE ACTOR (
+    Actor_ID INT PRIMARY KEY,
+    Actor_Name VARCHAR(50),
+    Actor_Gender VARCHAR(10)
+);
+
+CREATE TABLE DIRECTOR (
+    Director_ID INT PRIMARY KEY,
+    Director_Name VARCHAR(50),
+    Director_Phone VARCHAR(15)
+);
+
+CREATE TABLE MOVIES (
+    Movie_ID INT PRIMARY KEY,
+    Movie_Title VARCHAR(100),
+    Movie_Year INT,
+    Movie_Language VARCHAR(30),
+    Director_ID INT,
+    FOREIGN KEY (Director_ID)
+    REFERENCES DIRECTOR(Director_ID)
+);
+
+CREATE TABLE MOVIE_CAST (
+    Actor_ID INT,
+    Movie_ID INT,
+    Role VARCHAR(50),
+    PRIMARY KEY (Actor_ID, Movie_ID),
+    FOREIGN KEY (Actor_ID)
+    REFERENCES ACTOR(Actor_ID),
+    FOREIGN KEY (Movie_ID)
+    REFERENCES MOVIES(Movie_ID)
+);
+
+CREATE TABLE RATING (
+    Movie_ID INT PRIMARY KEY,
+    Review_Stars INT,
+    FOREIGN KEY (Movie_ID)
+    REFERENCES MOVIES(Movie_ID)
+);
+
+
+1.
+SELECT A.Actor_ID, A.Actor_Name
+FROM ACTOR A
+WHERE A.Actor_ID IN
+(
+    SELECT MC1.Actor_ID
+    FROM MOVIE_CAST MC1
+    JOIN MOVIES M ON MC1.Movie_ID = M.Movie_ID
+    WHERE M.Movie_Year < 2000
+)
+AND A.Actor_ID IN
+(
+    SELECT MC2.Actor_ID
+    FROM MOVIE_CAST MC2
+    JOIN MOVIES M ON MC2.Movie_ID = M.Movie_ID
+    WHERE M.Movie_Year > 2015
+);
+
+
+2.
+UPDATE RATING
+SET Review_Stars = 5
+WHERE Movie_ID IN
+(
+    SELECT M.Movie_ID
+    FROM MOVIES M, DIRECTOR D
+    WHERE M.Director_ID = D.Director_ID
+    AND Director_Name = 'Steven Spielberg'
+);
+
+3.
+SELECT Director_Name
+FROM DIRECTOR D, MOVIES M
+WHERE D.Director_ID = M.Director_ID
+GROUP BY M.Director_ID, Director_Name
+HAVING COUNT(M.Director_ID) > 1;
+
+
+4.
+CREATE TABLE RATING_DELETE_LOG
+(
+    Movie_ID INT,
+    Review_Stars INT,
+    Deletion_Time TIMESTAMP
+);
+
+DELIMITER //
+CREATE TRIGGER Trig1
+AFTER DELETE ON RATING
+FOR EACH ROW
+BEGIN
+    INSERT INTO RATING_DELETE_LOG
+    VALUES (
+        OLD.Movie_ID,
+        OLD.Review_Stars,
+        CURRENT_TIMESTAMP
+    );
+END //
+DELIMITER ;
+
+DELETE FROM RATINGWHERE Movie_ID = 301;
