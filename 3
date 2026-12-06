@@ -27,40 +27,6 @@ CREATE TABLE CUSTOMER_ACCOUNT (
     FOREIGN KEY (Customer_ID) REFERENCES CUSTOMER (Customer_ID) ON DELETE CASCADE,
     FOREIGN KEY (Account_no) REFERENCES ACCOUNT (Account_no) ON DELETE CASCADE
 );
-
--- ---------- INSERT VALUES ----------
-
-INSERT INTO CUSTOMER VALUES
-    (1, 'John'),
-    (2, 'Jane'),
-    (3, 'Smith'),
-    (4, 'Alice'),
-    (5, 'Brown');
-
-INSERT INTO ACCOUNT VALUES
-    (101, 'Savings', 6000),
-    (102, 'Checking', 8000),
-    (103, 'Savings', 12000),
-    (104, 'Checking', 9000),
-    (105, 'Savings', 11000);
-
-INSERT INTO ADDRESS VALUES
-    (1, 'Oak Street', 'Bangalore', 'Karnataka'),
-    (2, 'Main Street', 'Bangalore', 'Karnataka'),
-    (3, 'Pine Street', 'Mysore', 'Karnataka'),
-    (4, 'Elm Street', 'Bangalore', 'Karnataka'),
-    (4, 'Birch Street', 'Mysore', 'Karnataka'),
-    (5, 'Maple Street', 'Bangalore', 'Karnataka');
-
-INSERT INTO CUSTOMER_ACCOUNT VALUES
-    (1, 101, DATE '2023-01-01'),
-    (2, 101, DATE '2023-02-15'),
-    (2, 102, DATE '2023-03-10'),
-    (3, 103, DATE '2023-04-20'),
-    (4, 101, DATE '2023-05-05'),
-    (4, 102, DATE '2023-04-20'),
-    (4, 103, DATE '2023-02-15');
-
 -- ---------- QUERIES ----------
 
 -- (a) Add 5% interest to accounts with balance less than 10000
