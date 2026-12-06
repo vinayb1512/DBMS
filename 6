@@ -1,0 +1,21 @@
+# db.createCollection("Customers");
+
+#  db.Customers.insertMany([  
+  { Customer_id: 1, Account_Balance: 12000, Account_Type: "Savings" },  
+  { Customer_id: 2, Account_Balance: 8000, Account_Type: "Current" },  
+  { Customer_id: 3, Account_Balance: 15000, Account_Type: "Savings" }, 
+  { Customer_id: 1, Account_Balance: 5000, Account_Type: "Savings" },  
+  { Customer_id: 2, Account_Balance: 20000, Account_Type: "Current" }  
+  ]); 
+
+#  db.Customers.find({  Account_Balance: { $gt: 10000 },  Account_Type: "Savings"  }); 
+
+#  db.Customers.aggregate([  { $group: { _id: "$Customer_id", Min_Balance: { $min: "$Account_Balance" } , Max_Balance: { $max: "$Account_Balance" } } }  ]); 
+
+#  mongoexport --db=CustDatabase --collection=Customers --out=file1.json  or
+   "C:\Program Files\MongoDB\Tools\100\bin\mongoexport.exe" --db=CustDatabase -collection=Customers --out=file1.json 
+
+
+#  db.Customers.drop();  db.Customers.find();
+
+#  mongoimport --db=CustDatabase --collection=Employee --type=csv --headerline -file=data.csv 
